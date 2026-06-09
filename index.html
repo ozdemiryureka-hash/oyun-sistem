@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyun Sitesi</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        color: white;
+        margin: 0;
+        padding: 50px;
+    }
+
+    .container {
+        background: rgba(0,0,0,0.3);
+        padding: 30px;
+        border-radius: 15px;
+        max-width: 500px;
+        margin: auto;
+    }
+
+    button {
+        padding: 12px 20px;
+        margin: 10px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        opacity: 0.8;
+    }
+
+    #result {
+        margin-top: 20px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎮 Oyun Sitesi</h1>
+    <p>Taş, Kağıt veya Makas seç!</p>
+
+    <button onclick="play('Taş')">🪨 Taş</button>
+    <button onclick="play('Kağıt')">📄 Kağıt</button>
+    <button onclick="play('Makas')">✂️ Makas</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function play(userChoice) {
+    const choices = ["Taş", "Kağıt", "Makas"];
+    const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+    let result = "";
+
+    if (userChoice === computerChoice) {
+        result = "Berabere!";
+    } else if (
+        (userChoice === "Taş" && computerChoice === "Makas") ||
+        (userChoice === "Kağıt" && computerChoice === "Taş") ||
+        (userChoice === "Makas" && computerChoice === "Kağıt")
+    ) {
+        result = "Kazandın! 🎉";
+    } else {
+        result = "Kaybettin! 😢";
+    }
+
+    document.getElementById("result").innerHTML =
+        `Sen: ${userChoice}<br>Bilgisayar: ${computerChoice}<br><br>${result}`;
+}
+</script>
+
+</body>
+</html>
